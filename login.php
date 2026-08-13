@@ -9,6 +9,8 @@ if (isset($_SESSION['login']) && $_SESSION['login'] === true) {
 }
 
 $error = '';
+$username = isset($_POST['username']) ? $_POST['username'] : 'admin';
+$password = isset($_POST['password']) ? $_POST['password'] : 'admin123';
 
 // proses login saat form disubmit
 if (isset($_POST['login'])) {
@@ -76,12 +78,12 @@ if (isset($_POST['login'])) {
                     <form action="login.php" method="POST">
                         <div class="mb-3">
                             <label for="username" class="form-label">Username</label>
-                            <input type="text" name="username" id="username" class="form-control" placeholder="Masukkan username" required autofocus>
+                            <input type="text" name="username" id="username" class="form-control" placeholder="Masukkan username" value="<?= e($username); ?>" required autofocus>
                         </div>
 
                         <div class="mb-3">
                             <label for="password" class="form-label">Password</label>
-                            <input type="password" name="password" id="password" class="form-control" placeholder="Masukkan password" required>
+                            <input type="password" name="password" id="password" class="form-control" placeholder="Masukkan password" value="<?= e($password); ?>" required>
                         </div>
 
                         <button type="submit" name="login" class="btn btn-primary w-100">Login</button>
